@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kavach-Net | Cybercrime Complaint &amp; Identifier Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Kavach-Net</span>
+          <span class="brand-sub">BholBharath Console</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <rect x="3" y="3" width="7" height="9" rx="1.5" />
+            <rect x="14" y="3" width="7" height="5" rx="1.5" />
+            <rect x="14" y="12" width="7" height="9" rx="1.5" />
+            <rect x="3" y="16" width="7" height="5" rx="1.5" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="complaints">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="8" y1="13" x2="16" y2="13" />
+            <line x1="8" y1="17" x2="13" y2="17" />
+          </svg>
+          <span>Complaints Registry</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="create">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="8" x2="12" y2="16" />
+            <line x1="8" y1="12" x2="16" y2="12" />
+          </svg>
+          <span>File Complaint</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="intelligence">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="6" cy="6" r="3" />
+            <circle cx="18" cy="6" r="3" />
+            <circle cx="12" cy="18" r="3" />
+            <line x1="8.5" y1="7.5" x2="10.5" y2="15.5" />
+            <line x1="15.5" y1="7.5" x2="13.5" y2="15.5" />
+            <line x1="9" y1="6" x2="15" y2="6" />
+          </svg>
+          <span>Identifier Intelligence</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="connection-card">
+          <div class="connection-row">
+            <span id="backendStatusDot" class="status-dot checking"></span>
+            <span id="backendStatusText" class="connection-label">Checking API...</span>
+          </div>
+          <div id="apiBaseDisplay" class="connection-url">http://127.0.0.1:5000</div>
+          <button type="button" id="openSettingsBtn" class="btn-link-subtle">
+            Configure API Endpoint
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            id="menuToggleBtn"
+            class="icon-btn mobile-only"
+            aria-label="Open navigation menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="page-title">Dashboard Overview</h1>
+            <p id="pageSubtitle" class="page-subtitle">
+              Real-time cybercrime case telemetry &amp; masked identifier analytics
+            </p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <form id="topbarSearchForm" class="quick-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="topbarSearchInput"
+              placeholder="Search ref (e.g. KAV001)..."
+              aria-label="Quick search by complaint reference"
+            />
+          </form>
+
+          <button type="button" id="refreshBtn" class="btn btn-secondary" title="Sync with backend">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10" />
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+            </svg>
+            <span>Refresh</span>
+          </button>
+
+          <button type="button" id="newComplaintTopBtn" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>New Complaint</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- Offline Banner -->
+        <div id="offlineBanner" class="alert-banner hidden" role="alert">
+          <div class="alert-banner-content">
+            <strong>Backend unreachable:</strong>
+            <span id="offlineMessage">
+              Start the Flask server (`python run.py` in `backend/`) or verify your API endpoint.
+            </span>
+          </div>
+          <button type="button" id="retryConnectionBtn" class="btn btn-sm btn-secondary">
+            Retry Connection
+          </button>
+        </div>
+
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Complaints</span>
+                <span class="kpi-icon kpi-icon-blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpiTotalComplaints" class="kpi-value">0</div>
+              <div id="kpiTotalComplaintsSub" class="kpi-sub">0 resolved cases</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Reported Loss</span>
+                <span class="kpi-icon kpi-icon-rose">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 3h12" />
+                    <path d="M6 8h12" />
+                    <path d="M6 13l8.5 8" />
+                    <path d="M6 13h3a4 4 0 0 0 0-8" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpiTotalAmount" class="kpi-value">₹0.00</div>
+              <div class="kpi-sub">Cumulative financial impact</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Active Investigations</span>
+                <span class="kpi-icon kpi-icon-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpiActiveCases" class="kpi-value">0</div>
+              <div id="kpiActiveCasesSub" class="kpi-sub">0 Pending · 0 Under Review</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Extracted Identifiers</span>
+                <span class="kpi-icon kpi-icon-emerald">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpiTotalIdentifiers" class="kpi-value">0</div>
+              <div id="kpiIdentifiersSub" class="kpi-sub">0 Phone · 0 UPI · 0 Bank</div>
+            </article>
+          </div>
+
+          <div class="analytics-grid">
+            <!-- Status Distribution Chart Card -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Case Resolution Breakdown</h2>
+                  <p class="card-subtitle">Distribution across workflow statuses</p>
+                </div>
+              </div>
+              <div class="status-chart-wrap">
+                <div class="donut-container">
+                  <svg viewBox="0 0 140 140" class="donut-svg" aria-label="Complaint status chart">
+                    <circle class="donut-track" cx="70" cy="70" r="52" />
+                    <circle id="donutPending" class="donut-seg seg-pending" cx="70" cy="70" r="52" />
+                    <circle id="donutReview" class="donut-seg seg-review" cx="70" cy="70" r="52" />
+                    <circle id="donutResolved" class="donut-seg seg-resolved" cx="70" cy="70" r="52" />
+                  </svg>
+                  <div class="donut-center">
+                    <span id="donutCenterCount" class="donut-center-value">0</span>
+                    <span class="donut-center-label">Cases</span>
+                  </div>
+                </div>
+
+                <div class="status-legend">
+                  <div class="legend-item">
+                    <div class="legend-top">
+                      <span class="legend-label">
+                        <span class="dot dot-pending"></span>Pending
+                      </span>
+                      <span id="legendPendingVal" class="legend-val">0 (0%)</span>
+                    </div>
+                    <div class="progress-track">
+                      <div id="barPending" class="progress-fill fill-pending" style="width: 0%"></div>
+                    </div>
+                  </div>
+
+                  <div class="legend-item">
+                    <div class="legend-top">
+                      <span class="legend-label">
+                        <span class="dot dot-review"></span>Under Review
+                      </span>
+                      <span id="legendReviewVal" class="legend-val">0 (0%)</span>
+                    </div>
+                    <div class="progress-track">
+                      <div id="barReview" class="progress-fill fill-review" style="width: 0%"></div>
+                    </div>
+                  </div>
+
+                  <div class="legend-item">
+                    <div class="legend-top">
+                      <span class="legend-label">
+                        <span class="dot dot-resolved"></span>Resolved
+                      </span>
+                      <span id="legendResolvedVal" class="legend-val">0 (0%)</span>
+                    </div>
+                    <div class="progress-track">
+                      <div id="barResolved" class="progress-fill fill-resolved" style="width: 0%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Identifier Breakdown & Linked Alerts Card -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Identifier Telemetry &amp; Fraud Links</h2>
+                  <p class="card-subtitle">Masked indicators &amp; cross-complaint overlaps</p>
+                </div>
+                <button type="button" id="viewAllIntelBtn" class="btn-link-subtle">
+                  Explore Links →
+                </button>
+              </div>
+
+              <div class="ident-bars">
+                <div class="ident-bar-row">
+                  <span class="ident-badge ident-phone">PHONE</span>
+                  <div class="progress-track">
+                    <div id="barPhone" class="progress-fill fill-phone" style="width: 0%"></div>
+                  </div>
+                  <span id="countPhone" class="ident-count">0</span>
+                </div>
+                <div class="ident-bar-row">
+                  <span class="ident-badge ident-upi">UPI</span>
+                  <div class="progress-track">
+                    <div id="barUpi" class="progress-fill fill-upi" style="width: 0%"></div>
+                  </div>
+                  <span id="countUpi" class="ident-count">0</span>
+                </div>
+                <div class="ident-bar-row">
+                  <span class="ident-badge ident-bank">BANK</span>
+                  <div class="progress-track">
+                    <div id="barBank" class="progress-fill fill-bank" style="width: 0%"></div>
+                  </div>
+                  <span id="countBank" class="ident-count">0</span>
+                </div>
+              </div>
+
+              <div class="linked-preview">
+                <div class="linked-preview-title">
+                  <span>Repeated Identifiers Across Complaints</span>
+                  <span id="linkedBadgeCount" class="pill pill-alert">0 Linked</span>
+                </div>
+                <div id="dashboardLinkedList" class="linked-list">
+                  <p class="muted-text">No repeated identifiers detected yet.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Recent Complaints Card -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Complaints</h2>
+                <p class="card-subtitle">Latest cybercrime reports logged in SQLite database</p>
+              </div>
+              <button type="button" id="viewAllComplaintsBtn" class="btn btn-secondary btn-sm">
+                View All Complaints →
+              </button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Complaint Ref</th>
+                    <th>Incident Date</th>
+                    <th>Description &amp; Masked Identifiers</th>
+                    <th>Amount Lost</th>
+                    <th>Status</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="recentComplaintsBody">
+                  <tr>
+                    <td colspan="6" class="empty-cell">Loading complaints...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 2: COMPLAINTS REGISTRY -->
+        <section id="view-complaints" class="view-section">
+          <article class="card filter-card">
+            <form id="filterForm" class="filter-grid">
+              <div class="field-group">
+                <label for="filterSearch">Search Ref / Description</label>
+                <input
+                  type="text"
+                  id="filterSearch"
+                  placeholder="e.g. KAV001 or scammer"
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="filterStatus">Status</label>
+                <select id="filterStatus">
+                  <option value="">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Under Review">Under Review</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="filterSort">Sort Order</label>
+                <select id="filterSort">
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="amount_desc">Highest Amount</option>
+                  <option value="amount_asc">Lowest Amount</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="filterStartDate">From Date</label>
+                <input type="date" id="filterStartDate" />
+              </div>
+
+              <div class="field-group">
+                <label for="filterEndDate">To Date</label>
+                <input type="date" id="filterEndDate" />
+              </div>
+
+              <div class="field-group">
+                <label for="filterMinAmount">Min Loss (₹)</label>
+                <input type="number" id="filterMinAmount" min="0" step="0.01" placeholder="0" />
+              </div>
+
+              <div class="field-group">
+                <label for="filterMaxAmount">Max Loss (₹)</label>
+                <input type="number" id="filterMaxAmount" min="0" step="0.01" placeholder="Any" />
+              </div>
+
+              <div class="filter-buttons">
+                <button type="submit" class="btn btn-primary">Apply</button>
+                <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="card">
+            <div class="card-header table-toolbar">
+              <div class="table-meta">
+                <h2 class="card-title">Registered Cybercrime Complaints</h2>
+                <span id="registryCountBadge" class="pill pill-neutral">0 records</span>
+              </div>
+              <div class="toolbar-right">
+                <label class="inline-label" for="perPageSelect">Rows:</label>
+                <select id="perPageSelect" class="compact-select">
+                  <option value="10" selected>10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Complaint Ref</th>
+                    <th>Incident Date</th>
+                    <th>Description &amp; Masked Identifiers</th>
+                    <th>Amount Lost</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="complaintsTableBody">
+                  <tr>
+                    <td colspan="6" class="empty-cell">Loading complaints...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div id="emptyDemoBox" class="empty-demo-box hidden">
+              <p>No complaints are currently stored in the database.</p>
+              <div class="empty-demo-actions">
+                <button type="button" id="seedDemoBtn" class="btn btn-secondary">
+                  Load 5 Sample Complaints
+                </button>
+                <button type="button" id="emptyCreateBtn" class="btn btn-primary">
+                  File First Complaint
+                </button>
+              </div>
+            </div>
+
+            <div class="pagination-bar">
+              <span id="paginationInfo" class="muted-text">Showing page 1 of 1</span>
+              <div class="pagination-controls">
+                <button type="button" id="prevPageBtn" class="btn btn-secondary btn-sm" disabled>
+                  Previous
+                </button>
+                <button type="button" id="nextPageBtn" class="btn btn-secondary btn-sm" disabled>
+                  Next
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- VIEW 3: FILE NEW COMPLAINT -->
+        <section id="view-create" class="view-section">
+          <div class="form-layout">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Log Cybercrime Complaint</h2>
+                  <p class="card-subtitle">
+                    Submitted descriptions are automatically scanned for Phone, UPI, and Bank identifiers
+                  </p>
+                </div>
+                <button type="button" id="fillSampleBtn" class="btn btn-secondary btn-sm">
+                  Fill Sample
+                </button>
+              </div>
+
+              <form id="createComplaintForm" class="stack-form" novalidate>
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label for="createRef">
+                      Complaint Reference <span class="required">*</span>
+                    </label>
+                    <div class="input-with-btn">
+                      <input
+                        type="text"
+                        id="createRef"
+                        maxlength="30"
+                        required
+                        placeholder="e.g. KAV006"
+                      />
+                      <button type="button" id="autoRefBtn" class="btn btn-secondary btn-sm">
+                        Auto
+                      </button>
+                    </div>
+                    <small class="field-hint">Unique ID, maximum 30 characters</small>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="createDate">Incident Date</label>
+                    <input type="date" id="createDate" />
+                    <small class="field-hint">Optional (YYYY-MM-DD)</small>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <label for="createAmount">Amount Lost (₹)</label>
+                    <input
+                      type="number"
+                      id="createAmount"
+                      min="0"
+                      step="0.01"
+                      value="0"
+                      placeholder="0.00"
+                    />
+                    <small class="field-hint">Non-negative amount in INR</small>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="createStatus">Initial Status</label>
+                    <select id="createStatus">
+                      <option value="Pending" selected>Pending</option>
+                      <option value="Under Review">Under Review</option>
+                      <option value="Resolved">Resolved</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="createDescription">
+                    Incident Description <span class="required">*</span>
+                  </label>
+                  <textarea
+                    id="createDescription"
+                    rows="6"
+                    required
+                    placeholder="Describe the cybercrime incident including any suspect mobile numbers, UPI IDs (e.g. scammer@upi), or bank account numbers..."
+                  ></textarea>
+                  <small class="field-hint">
+                    Identifiers are normalized, masked for display, and hashed via HMAC-SHA256 on save.
+                  </small>
+                </div>
+
+                <div id="createFormError" class="form-error hidden" role="alert"></div>
+
+                <div class="form-actions">
+                  <button type="button" id="clearCreateFormBtn" class="btn btn-secondary">
+                    Clear Form
+                  </button>
+                  <button type="submit" id="submitCreateBtn" class="btn btn-primary">
+                    Submit Complaint &amp; Extract Identifiers
+                  </button>
+                </div>
+              </form>
+            </article>
+
+            <!-- Live Identifier Preview Panel -->
+            <aside class="card preview-panel">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Live Identifier Preview</h2>
+                  <p class="card-subtitle">Real-time masked extraction from description</p>
+                </div>
+                <span id="previewCountBadge" class="pill pill-neutral">0 detected</span>
+              </div>
+
+              <div id="livePreviewBody" class="preview-list">
+                <div class="preview-empty">
+                  Start typing an incident description containing a 10-digit Indian mobile number,
+                  UPI ID, or 9-18 digit bank account number to preview masked extraction.
+                </div>
+              </div>
+
+              <div class="security-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <div>
+                  <strong>Privacy Guard Active</strong>
+                  <p>
+                    Public API responses never expose raw normalized identifiers or HMAC-SHA256
+                    hashes—only masked values are displayed.
+                  </p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW 4: IDENTIFIER INTELLIGENCE -->
+        <section id="view-intelligence" class="view-section">
+          <article class="card">
+            <div class="card-header table-toolbar">
+              <div>
+                <h2 class="card-title">Masked Identifier Intelligence</h2>
+                <p class="card-subtitle">
+                  Cross-case frequency of masked phone numbers, UPI IDs, and bank accounts
+                </p>
+              </div>
+              <div class="tab-pills" role="tablist">
+                <button type="button" class="tab-pill active" data-intel-filter="ALL">All</button>
+                <button type="button" class="tab-pill" data-intel-filter="LINKED">
+                  Linked Only (2+)
+                </button>
+                <button type="button" class="tab-pill" data-intel-filter="PHONE">Phone</button>
+                <button type="button" class="tab-pill" data-intel-filter="UPI">UPI</button>
+                <button type="button" class="tab-pill" data-intel-filter="BANK">Bank</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Masked Identifier</th>
+                    <th>Linked Cases</th>
+                    <th>Complaint References</th>
+                    <th class="text-right">Total Linked Loss</th>
+                  </tr>
+                </thead>
+                <tbody id="intelligenceTableBody">
+                  <tr>
+                    <td colspan="5" class="empty-cell">Loading identifier intelligence...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- AI ANALYSIS PANEL -->
+          <article class="card ai-analysis-card">
+            <div class="card-header ai-analysis-header">
+              <div>
+                <h2 class="card-title">Kavach-Net AI Analysis</h2>
+                <p class="card-subtitle">
+                  Graph-based complaint connections, shared identifiers and Ghost-Link findings
+                </p>
+              </div>
+              <button type="button" id="runAiAnalysisBtn" class="btn btn-primary">
+                Run AI Analysis
+              </button>
+            </div>
+
+            <p class="ai-analysis-disclaimer">
+              AI findings are investigative leads and are not proof of fraud.
+              Human review is required.
+            </p>
+
+            <div id="aiAnalysisStatus" class="ai-analysis-status" role="status">
+              Select “Run AI Analysis” to analyze complaints stored in the backend.
+            </div>
+
+            <div id="aiAnalysisSummary" class="ai-summary-grid hidden">
+              <div class="ai-summary-item">
+                <span class="ai-summary-label">Complaints Analyzed</span>
+                <strong id="aiSummaryComplaints">0</strong>
+              </div>
+              <div class="ai-summary-item">
+                <span class="ai-summary-label">Alerts</span>
+                <strong id="aiSummaryAlerts">0</strong>
+              </div>
+              <div class="ai-summary-item">
+                <span class="ai-summary-label">Ghost-Link Findings</span>
+                <strong id="aiSummaryGhostLinks">0</strong>
+              </div>
+              <div class="ai-summary-item">
+                <span class="ai-summary-label">Shared Entities</span>
+                <strong id="aiSummarySharedEntities">0</strong>
+              </div>
+              <div class="ai-summary-item">
+                <span class="ai-summary-label">Clusters</span>
+                <strong id="aiSummaryClusters">0</strong>
+              </div>
+              <div class="ai-summary-item">
+                <span class="ai-summary-label">Transactions Analyzed</span>
+                <strong id="aiSummaryTransactions">0</strong>
+              </div>
+            </div>
+
+            <div id="aiAnalysisAlerts" class="ai-analysis-alerts"></div>
+          </article>
+
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: COMPLAINT DETAILS -->
+  <div id="detailModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <span id="detailRefBadge" class="ref-chip">KAV001</span>
+          <h3 id="detailModalTitle" class="modal-title">Complaint Investigation Details</h3>
+        </div>
+        <button type="button" class="icon-btn modal-close" data-close-modal="detailModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-meta-grid">
+          <div class="meta-box">
+            <span class="meta-label">Incident Date</span>
+            <span id="detailIncidentDate" class="meta-value">—</span>
+          </div>
+          <div class="meta-box">
+            <span class="meta-label">Amount Lost</span>
+            <span id="detailAmountLost" class="meta-value mono">₹0.00</span>
+          </div>
+          <div class="meta-box">
+            <span class="meta-label">Logged At</span>
+            <span id="detailCreatedAt" class="meta-value">—</span>
+          </div>
+          <div class="meta-box">
+            <span class="meta-label">Case Status</span>
+            <select id="detailQuickStatus" class="compact-select">
+              <option value="Pending">Pending</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h4>Incident Description</h4>
+          <p id="detailDescription" class="detail-description"></p>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-section-header">
+            <h4>Extracted Masked Identifiers</h4>
+            <span id="detailIdentCount" class="pill pill-neutral">0</span>
+          </div>
+          <div id="detailIdentifiersList" class="detail-identifiers-grid"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="detailDeleteBtn" class="btn btn-danger-outline">Delete</button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-secondary" data-close-modal="detailModal">Close</button>
+          <button type="button" id="detailEditBtn" class="btn btn-primary">Edit Complaint</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT COMPLAINT -->
+  <div id="editModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="editModalTitle" class="modal-title">Edit Complaint</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="editModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <form id="editComplaintForm">
+        <div class="modal-body stack-form">
+          <input type="hidden" id="editId" />
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="editRef">Complaint Reference <span class="required">*</span></label>
+              <input type="text" id="editRef" maxlength="30" required />
+            </div>
+            <div class="field-group">
+              <label for="editDate">Incident Date</label>
+              <input type="date" id="editDate" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="editAmount">Amount Lost (₹) <span class="required">*</span></label>
+              <input type="number" id="editAmount" min="0" step="0.01" required />
+            </div>
+            <div class="field-group">
+              <label for="editStatus">Status</label>
+              <select id="editStatus">
+                <option value="Pending">Pending</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="editDescription">Description <span class="required">*</span></label>
+            <textarea id="editDescription" rows="5" required></textarea>
+            <small class="field-hint">
+              Changing the description automatically re-extracts and updates masked identifiers.
+            </small>
+          </div>
+          <div id="editFormError" class="form-error hidden" role="alert"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="editModal">Cancel</button>
+          <button type="submit" id="saveEditBtn" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DELETE CONFIRMATION -->
+  <div id="deleteModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="deleteModalTitle" class="modal-title">Confirm Deletion</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="deleteModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">
+          Are you sure you want to delete complaint
+          <strong id="deleteTargetRef" class="mono"></strong>?
+          All associated extracted identifier records will also be permanently removed.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="deleteModal">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Delete Complaint</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: API ENDPOINT SETTINGS -->
+  <div id="settingsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="settingsModalTitle" class="modal-title">Backend API Connection</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="settingsModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <form id="settingsForm">
+        <div class="modal-body stack-form">
+          <div class="field-group">
+            <label for="apiUrlInput">Flask Backend Base URL</label>
+            <input type="url" id="apiUrlInput" placeholder="http://127.0.0.1:5000" required />
+            <small class="field-hint">Default local Flask server is http://127.0.0.1:5000</small>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="resetApiUrlBtn" class="btn btn-secondary">Use Default</button>
+          <button type="submit" class="btn btn-primary">Save &amp; Connect</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

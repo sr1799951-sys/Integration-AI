@@ -1,0 +1,500 @@
+{
+  "evaluation": "Ghost-Link Pair-Level Evaluation",
+  "max_hops": 3,
+  "positive_pairs": 20,
+  "negative_pairs": 20,
+  "total_pairs": 40,
+  "metrics": {
+    "TP": 20,
+    "FP": 0,
+    "FN": 0,
+    "TN": 20,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "accuracy": 1.0
+  },
+  "case_results": [
+    {
+      "case_id": "POS-001",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 1,
+      "complaint_ids": [
+        "POS-001-A",
+        "POS-001-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-002",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 2,
+      "complaint_ids": [
+        "POS-002-A",
+        "POS-002-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-003",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 3,
+      "complaint_ids": [
+        "POS-003-A",
+        "POS-003-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-004",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 1,
+      "complaint_ids": [
+        "POS-004-A",
+        "POS-004-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-005",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 2,
+      "complaint_ids": [
+        "POS-005-A",
+        "POS-005-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-006",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 3,
+      "complaint_ids": [
+        "POS-006-A",
+        "POS-006-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-007",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 1,
+      "complaint_ids": [
+        "POS-007-A",
+        "POS-007-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-008",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 2,
+      "complaint_ids": [
+        "POS-008-A",
+        "POS-008-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-009",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 3,
+      "complaint_ids": [
+        "POS-009-A",
+        "POS-009-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-010",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 1,
+      "complaint_ids": [
+        "POS-010-A",
+        "POS-010-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-011",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 2,
+      "complaint_ids": [
+        "POS-011-A",
+        "POS-011-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-012",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 3,
+      "complaint_ids": [
+        "POS-012-A",
+        "POS-012-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-013",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 1,
+      "complaint_ids": [
+        "POS-013-A",
+        "POS-013-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-014",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 2,
+      "complaint_ids": [
+        "POS-014-A",
+        "POS-014-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-015",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 3,
+      "complaint_ids": [
+        "POS-015-A",
+        "POS-015-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-016",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 1,
+      "complaint_ids": [
+        "POS-016-A",
+        "POS-016-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-017",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 2,
+      "complaint_ids": [
+        "POS-017-A",
+        "POS-017-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-018",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 3,
+      "complaint_ids": [
+        "POS-018-A",
+        "POS-018-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-019",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 1,
+      "complaint_ids": [
+        "POS-019-A",
+        "POS-019-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "POS-020",
+      "ground_truth_positive": true,
+      "detected": true,
+      "outcome": "TP",
+      "hops": 2,
+      "complaint_ids": [
+        "POS-020-A",
+        "POS-020-B"
+      ],
+      "finding_count": 1
+    },
+    {
+      "case_id": "NEG-001",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 1,
+      "complaint_ids": [
+        "NEG-001-A",
+        "NEG-001-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-002",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 2,
+      "complaint_ids": [
+        "NEG-002-A",
+        "NEG-002-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-003",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 3,
+      "complaint_ids": [
+        "NEG-003-A",
+        "NEG-003-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-004",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 1,
+      "complaint_ids": [
+        "NEG-004-A",
+        "NEG-004-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-005",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 2,
+      "complaint_ids": [
+        "NEG-005-A",
+        "NEG-005-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-006",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 3,
+      "complaint_ids": [
+        "NEG-006-A",
+        "NEG-006-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-007",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 1,
+      "complaint_ids": [
+        "NEG-007-A",
+        "NEG-007-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-008",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 2,
+      "complaint_ids": [
+        "NEG-008-A",
+        "NEG-008-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-009",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 3,
+      "complaint_ids": [
+        "NEG-009-A",
+        "NEG-009-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-010",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 1,
+      "complaint_ids": [
+        "NEG-010-A",
+        "NEG-010-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-011",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 2,
+      "complaint_ids": [
+        "NEG-011-A",
+        "NEG-011-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-012",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 3,
+      "complaint_ids": [
+        "NEG-012-A",
+        "NEG-012-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-013",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 1,
+      "complaint_ids": [
+        "NEG-013-A",
+        "NEG-013-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-014",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 2,
+      "complaint_ids": [
+        "NEG-014-A",
+        "NEG-014-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-015",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 3,
+      "complaint_ids": [
+        "NEG-015-A",
+        "NEG-015-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-016",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 1,
+      "complaint_ids": [
+        "NEG-016-A",
+        "NEG-016-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-017",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 2,
+      "complaint_ids": [
+        "NEG-017-A",
+        "NEG-017-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-018",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 3,
+      "complaint_ids": [
+        "NEG-018-A",
+        "NEG-018-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-019",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 1,
+      "complaint_ids": [
+        "NEG-019-A",
+        "NEG-019-B"
+      ],
+      "finding_count": 0
+    },
+    {
+      "case_id": "NEG-020",
+      "ground_truth_positive": false,
+      "detected": false,
+      "outcome": "TN",
+      "hops": 2,
+      "complaint_ids": [
+        "NEG-020-A",
+        "NEG-020-B"
+      ],
+      "finding_count": 0
+    }
+  ],
+  "disclaimer": "Synthetic evaluation only. A common transaction destination is an investigative lead, not proof of wrongdoing."
+}

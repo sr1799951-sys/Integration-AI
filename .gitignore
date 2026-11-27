@@ -1,0 +1,41 @@
+# Python environments
+.venv/
+venv/
+backend/.venv/
+
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+backend/instance/backups/
+
+# IDE / OS state
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local backups
+backups/
+@"
+
+# Database files and backups
+backend/instance/
+*.db.backup*
+*.backup-*
+
+# Local complaint datasets (keep only synthetic sample)
+backend/datasets/*.csv
+!backend/datasets/synthetic_complaints.csv
+"@ | Add-Content .gitignore
